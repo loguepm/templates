@@ -1,0 +1,13 @@
+(lang dune 3.16)
+
+(name my_project)
+
+(generate_opam_files true)
+
+(package
+ (name my_project)
+ (depends
+  (ocaml
+   (>= 5.4.0))
+  dune
+  (alcotest :with-test)))
