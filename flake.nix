@@ -113,6 +113,15 @@
               ${pkgs.lib.getExe pkgs.statix} check ${self}
               touch $out
             '';
+            # The templates ship the root's CI: change it here, then copy it.
+            templates-ci = pkgs.runCommandLocal "templates-ci" { } ''
+              for template in nix ocaml; do
+                for file in .github/workflows/ci.yml .github/dependabot.yml; do
+                  diff -u ${self}/$file ${self}/$template/$file
+                done
+              done
+              touch $out
+            '';
             nix = inputs'.nix-template.checks.treefmt;
             ocaml = inputs'.ocaml-template.checks.tests;
           };
