@@ -17,7 +17,7 @@
   };
 
   outputs =
-    inputs@{ self, ... }:
+    inputs:
     let
       inherit (inputs) flake-parts opam-nix treefmt-nix;
 
