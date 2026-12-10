@@ -71,6 +71,13 @@
         {
           treefmt = import ./treefmt.nix { inherit pkgs scope; };
 
+          # treefmt only applies statix fixes; this also fails on the warnings
+          # statix cannot fix.
+          checks.statix = pkgs.runCommandLocal "statix-check" { } ''
+            ${pkgs.lib.getExe config.treefmt.programs.statix.package} check ${./.}
+            touch $out
+          '';
+
           packages.default = scope.${package};
 
           # Building the package runs the tests (opam-nix: dune @runtest).

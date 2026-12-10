@@ -5,6 +5,7 @@
   programs = {
     nixfmt.enable = true;
     deadnix.enable = true;
+    statix.enable = true;
     ocamlformat = {
       enable = true;
       # opam-nix packages do not set meta.mainProgram, which treefmt-nix needs.

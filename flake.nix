@@ -77,6 +77,11 @@
                   git diff --exit-code
                   touch $out
                 '';
+            # Same as the templates' statix check, over the whole repository.
+            statix = pkgs.runCommandLocal "statix-check" { } ''
+              ${pkgs.lib.getExe pkgs.statix} check ${self}
+              touch $out
+            '';
             nix = inputs'.nix-template.checks.treefmt;
             ocaml = inputs'.ocaml-template.checks.tests;
           };
