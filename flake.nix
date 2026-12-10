@@ -7,9 +7,41 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    # The templates as flakes, to run their checks from the root.
-    nix-template.url = "path:./nix";
-    ocaml-template.url = "path:./ocaml";
+    opam-nix = {
+      url = "github:tweag/opam-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        opam-repository.follows = "opam-repository";
+      };
+    };
+    opam-repository = {
+      url = "github:ocaml/opam-repository";
+      flake = false;
+    };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # The templates as flakes, to run their checks from the root. Their inputs
+    # follow the root's: Dependabot only updates direct inputs.
+    nix-template = {
+      url = "path:./nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
+    ocaml-template = {
+      url = "path:./ocaml";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        opam-nix.follows = "opam-nix";
+        opam-repository.follows = "opam-repository";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
   };
 
   outputs =
