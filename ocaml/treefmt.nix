@@ -2,13 +2,14 @@
 {
   projectRootFile = "flake.nix";
 
-  programs.nixfmt.enable = true;
-  programs.deadnix.enable = true;
-
-  programs.ocamlformat = {
-    enable = true;
-    # opam-nix packages do not set meta.mainProgram, which treefmt-nix needs.
-    package = pkgs.lib.addMetaAttrs { mainProgram = "ocamlformat"; } scope.ocamlformat;
+  programs = {
+    nixfmt.enable = true;
+    deadnix.enable = true;
+    ocamlformat = {
+      enable = true;
+      # opam-nix packages do not set meta.mainProgram, which treefmt-nix needs.
+      package = pkgs.lib.addMetaAttrs { mainProgram = "ocamlformat"; } scope.ocamlformat;
+    };
   };
 
   # `dune format-dune-file` prints to stdout; treefmt needs in-place edits.
