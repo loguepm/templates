@@ -1,3 +1,7 @@
+# shellcheck shell=bash
+# The body of a writeShellApplication, after default.nix sets templates.
+: "${templates:?}"
+
 usage() {
   echo "usage: init -t|--template nix|ocaml -n|--name <name>" >&2
   echo "  name: lowercase letters, digits and _, starting with a letter" >&2
