@@ -16,3 +16,7 @@ jj config set --repo fix.tools.treefmt.patterns '["all()"]'
 
 # path:. because jj run checks commits out under .jj/, which Git does not track.
 jj config set --repo aliases.check '["run", "--ignore-changes", "-r", "trunk()..@", "--", "nix", "flake", "check", "path:."]'
+
+# jj fix may rewrite the commits, so jj check runs after it, on what is pushed.
+# The trailing "" is sh's $0: the alias arguments go to "$@".
+jj config set --repo aliases.push '["util", "exec", "--", "sh", "-c", "jj fix -s \"trunk()..@\" && jj check && jj git push \"$@\"", ""]'

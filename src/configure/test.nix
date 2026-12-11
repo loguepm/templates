@@ -36,5 +36,6 @@ pkgs.runCommandLocal "configure-test"
     expect fix.tools.treefmt.command '["env", "TMPDIR=.", "treefmt", "--quiet", "--no-cache", "--stdin", "$path"]'
     expect fix.tools.treefmt.patterns '["all()"]'
     expect aliases.check '["run", "--ignore-changes", "-r", "trunk()..@", "--", "nix", "flake", "check", "path:."]'
+    expect aliases.push '["util", "exec", "--", "sh", "-c", "jj fix -s \"trunk()..@\" && jj check && jj git push \"$@\"", ""]'
     touch $out
   ''
