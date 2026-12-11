@@ -78,7 +78,7 @@
           apps.init = {
             type = "app";
             program = pkgs.lib.getExe (
-              import ./init {
+              import ./src/init {
                 inherit pkgs;
                 templates = self;
               }
