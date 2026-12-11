@@ -71,6 +71,7 @@
         { pkgs, inputs', ... }:
         let
           treefmt = inputs'.ocaml-template.formatter;
+          configure = import ./src/configure { inherit pkgs; };
         in
         {
           formatter = treefmt;
@@ -78,12 +79,18 @@
           apps.init = {
             type = "app";
             program = pkgs.lib.getExe (
-              import ./init {
-                inherit pkgs;
+              import ./src/init {
+                inherit pkgs configure;
                 templates = self;
               }
             );
             meta.description = "Create a project from a template and set up jj";
+          };
+
+          apps.configure = {
+            type = "app";
+            program = pkgs.lib.getExe configure;
+            meta.description = "Set up jj fix and check in an existing repository";
           };
 
           checks = {
@@ -122,6 +129,7 @@
               done
               touch $out
             '';
+            configure = import ./src/configure/test.nix { inherit pkgs configure; };
             nix = inputs'.nix-template.checks.treefmt;
             ocaml = inputs'.ocaml-template.checks.tests;
           };
