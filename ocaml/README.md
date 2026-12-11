@@ -20,7 +20,7 @@ dune test
 - CI runs `nix flake check` on Linux, and Dependabot updates the flake inputs
   and actions ([.github/workflows/README.md](.github/workflows/README.md)).
 
-## Boundaries
+## Limitations
 
 - OCaml is pinned to 5.4.1: 5.5 waits for js_of_ocaml.
 - ocaml-lsp-server is pinned to 1.25.0: 1.26.1 does not build with dune >= 3.25.
