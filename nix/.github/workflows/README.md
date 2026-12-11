@@ -32,3 +32,6 @@ jj check
 Dependabot only updates direct flake inputs: make the inputs of an input
 follow direct ones. The first `flake.lock`, written by `init`, takes the latest
 revisions; the cooldown applies from the first update on.
+
+Dependabot makes no security updates for flake inputs: for an urgent fix, run
+`nix flake update <input>` without waiting for the cooldown.
