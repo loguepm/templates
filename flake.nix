@@ -116,7 +116,7 @@
             # The templates ship the root's CI: change it here, then copy it.
             templates-ci = pkgs.runCommandLocal "templates-ci" { } ''
               for template in nix ocaml; do
-                for file in .github/workflows/ci.yml .github/dependabot.yml; do
+                for file in .github/workflows/ci.yml .github/workflows/README.md .github/dependabot.yml; do
                   diff -u ${self}/$file ${self}/$template/$file
                 done
               done
